@@ -58,19 +58,24 @@ data class Lane(
     }
 
     // Methods
+
+    /**
+     * Returns the lane change that is permitted by all [roadMarks] and thus along the entire lane. If the lane has no
+     * road marks, [None] is returned.
+     */
     fun getLaneChange(): Option<LaneChange> {
         if (roadMarks.isEmpty()) {
             return None
         }
 
-        val laneChangeSet = roadMarks.map { it.laneChange }.toSet()
+        val increasePermitted = roadMarks.all { it.laneChange == LaneChange.BOTH || it.laneChange == LaneChange.INCREASE }
+        val decreasePermitted = roadMarks.all { it.laneChange == LaneChange.BOTH || it.laneChange == LaneChange.DECREASE }
+
         val combinedLaneChange =
             when {
-                laneChangeSet.size == 1 -> laneChangeSet.first()
-                laneChangeSet.contains(LaneChange.BOTH) -> LaneChange.BOTH
-                laneChangeSet.contains(LaneChange.INCREASE) && laneChangeSet.contains(LaneChange.DECREASE) -> LaneChange.BOTH
-                laneChangeSet.contains(LaneChange.INCREASE) -> LaneChange.INCREASE
-                laneChangeSet.contains(LaneChange.DECREASE) -> LaneChange.DECREASE
+                increasePermitted && decreasePermitted -> LaneChange.BOTH
+                increasePermitted -> LaneChange.INCREASE
+                decreasePermitted -> LaneChange.DECREASE
                 else -> LaneChange.NONE
             }
         return Some(combinedLaneChange)
