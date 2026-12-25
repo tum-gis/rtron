@@ -19,6 +19,7 @@ package io.rtron.model.roadspaces.roadspace.road
 import arrow.core.None
 import arrow.core.Option
 import arrow.core.Some
+import arrow.core.getOrElse
 import io.rtron.math.analysis.function.univariate.UnivariateFunction
 import io.rtron.model.roadspaces.identifier.LaneIdentifier
 import io.rtron.model.roadspaces.roadspace.attribute.AttributeList
@@ -74,6 +75,30 @@ data class Lane(
             }
         return Some(combinedLaneChange)
     }
+
+    /**
+     * Returns true, if a lane change from this lane to the adjacent outer lane is permitted.
+     * Lane ids increase from right to left, so that the outer lane has a higher id on the left and a lower id on the right side.
+     */
+    fun isLaneChangeToOuterLanePermitted(): Boolean =
+        when (getLaneChange().getOrElse { LaneChange.BOTH }) {
+            LaneChange.BOTH -> true
+            LaneChange.INCREASE -> id.isLeft()
+            LaneChange.DECREASE -> id.isRight()
+            LaneChange.NONE -> false
+        }
+
+    /**
+     * Returns true, if a lane change from the adjacent outer lane to this lane is permitted.
+     * Lane ids increase from right to left, so that the outer lane has a higher id on the left and a lower id on the right side.
+     */
+    fun isLaneChangeFromOuterLanePermitted(): Boolean =
+        when (getLaneChange().getOrElse { LaneChange.BOTH }) {
+            LaneChange.BOTH -> true
+            LaneChange.INCREASE -> id.isRight()
+            LaneChange.DECREASE -> id.isLeft()
+            LaneChange.NONE -> false
+        }
 }
 
 /**

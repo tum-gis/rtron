@@ -32,7 +32,6 @@ import io.rtron.model.citygml.CitygmlModel
 import io.rtron.model.roadspaces.RoadspacesModel
 import io.rtron.model.roadspaces.identifier.opposite
 import io.rtron.model.roadspaces.roadspace.road.Lane
-import io.rtron.model.roadspaces.roadspace.road.LaneChange
 import io.rtron.std.getValueEither
 import io.rtron.transformer.converter.roadspaces2citygml.module.RelationAdder
 import io.rtron.transformer.converter.roadspaces2citygml.report.Roadspaces2CitygmlReport
@@ -313,14 +312,12 @@ class Roadspaces2CitygmlTransformer(
                 val outerTrafficSpace =
                     outerTrafficSpaceOptional.getOrElse { throw IllegalStateException("OuterTrafficSpace must exist") }
 
-                val laneChangeType = currentLane.getLaneChange().getOrElse { LaneChange.BOTH }
-
                 val laneChangeDirection = currentLane.id.getRoadSide()
 
-                if (laneChangeType == LaneChange.BOTH || laneChangeType == LaneChange.INCREASE) {
+                if (currentLane.isLaneChangeToOuterLanePermitted()) {
                     relationAdder.addLaneChangeRelation(outerLane, laneChangeDirection, currentTrafficSpace.`object`)
                 }
-                if (laneChangeType == LaneChange.BOTH || laneChangeType == LaneChange.DECREASE) {
+                if (currentLane.isLaneChangeFromOuterLanePermitted()) {
                     relationAdder.addLaneChangeRelation(
                         currentLane,
                         laneChangeDirection.opposite(),
