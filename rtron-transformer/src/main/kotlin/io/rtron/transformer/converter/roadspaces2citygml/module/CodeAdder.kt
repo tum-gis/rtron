@@ -55,8 +55,9 @@ import io.rtron.model.roadspaces.roadspace.road.RoadMarkType
 object CodeAdder {
     // Methods
 
-    fun deriveTrafficAreaUsageCodesFromLane(lane: Lane): HashSet<TrafficAreaUsageCode> {
-        val usageCodes: HashSet<TrafficAreaUsageCode> = CodeAdder.mapToTrafficAreaUsageCodes(lane.type).toHashSet()
+    fun deriveTrafficAreaUsageCodesFromLane(lane: Lane): LinkedHashSet<TrafficAreaUsageCode> {
+        val usageCodes: LinkedHashSet<TrafficAreaUsageCode> =
+            CodeAdder.mapToTrafficAreaUsageCodes(lane.type).toCollection(LinkedHashSet())
         usageCodes.addAll(
             lane.laneAccess
                 .filter {
