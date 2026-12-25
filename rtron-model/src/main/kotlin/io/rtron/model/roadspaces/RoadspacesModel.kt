@@ -361,7 +361,7 @@ class RoadspacesModel(
         return road
             .getLane(laneId)
             .getOrElse { throw it }
-            .successors
+            .predecessors
             .map { LaneIdentifier(it, predecessorLaneSectionIdentifier) }
             .let { Either.Right(it) }
     }
