@@ -51,9 +51,13 @@ enum class EOrientation {
     NONE,
 }
 
+/**
+ * Returns the reference direction for the heading offset of a signal relative to the road reference line.
+ * Signals valid in the positive track direction face the approaching drivers and thus point in the negative track direction.
+ */
 fun EOrientation.toRotation2D() =
     when (this) {
-        EOrientation.MINUS -> Rotation2D(PI)
+        EOrientation.PLUS -> Rotation2D(PI)
         else -> Rotation2D(0.0)
     }
 
