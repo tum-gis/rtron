@@ -315,6 +315,7 @@ class TransportationModuleBuilder(
         trafficSpaceFeature.functions =
             CodeAdder.mapToTrafficAreaFunctionCodes(roadspaceObject.type, roadspaceObject.subType).map { it.code }
         attributesAdder.addAttributes(roadspaceObject, trafficSpaceFeature)
+        relationAdder.addBelongToRelations(roadspaceObject, trafficSpaceFeature)
 
         // surface representation
         roadspaceObject.complexGeometry.onSome { currentComplexGeometry ->
