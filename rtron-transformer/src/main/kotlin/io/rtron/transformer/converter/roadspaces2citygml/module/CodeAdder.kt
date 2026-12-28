@@ -150,7 +150,7 @@ object CodeAdder {
             LaneType.NONE -> emptyList()
             LaneType.OFF_RAMP -> listOf(TrafficAreaUsageCode.CAR)
             LaneType.ON_RAMP -> listOf(TrafficAreaUsageCode.CAR)
-            LaneType.PARKING -> emptyList()
+            LaneType.PARKING -> listOf(TrafficAreaUsageCode.CAR, TrafficAreaUsageCode.MOTORCYCLE)
             LaneType.RAIL -> emptyList()
             LaneType.RESTRICTED -> emptyList()
             LaneType.SHARED -> listOf(TrafficAreaUsageCode.CAR, TrafficAreaUsageCode.BICYCLE, TrafficAreaUsageCode.PEDESTRIAN)
@@ -262,7 +262,7 @@ object CodeAdder {
                     .map { subType ->
                         when (subType as RoadObjectCrosswalkSubType) {
                             RoadObjectCrosswalkSubType.BICYCLE -> listOf(TrafficAreaUsageCode.BICYCLE)
-                            RoadObjectCrosswalkSubType.OTHER -> emptyList()
+                            RoadObjectCrosswalkSubType.OTHER -> listOf(TrafficAreaUsageCode.PEDESTRIAN)
                             RoadObjectCrosswalkSubType.PEDESTRIAN -> listOf(TrafficAreaUsageCode.PEDESTRIAN)
                             RoadObjectCrosswalkSubType.VIRTUAL -> listOf(TrafficAreaUsageCode.PEDESTRIAN)
                             RoadObjectCrosswalkSubType.ZEBRA -> listOf(TrafficAreaUsageCode.PEDESTRIAN)
@@ -290,7 +290,7 @@ object CodeAdder {
         when (roadMarkType) {
             RoadMarkType.BOTTS_DOTS -> MarkingClassCode.ROAD_MARKING_LANE.some()
             RoadMarkType.BROKEN -> MarkingClassCode.ROAD_MARKING_LANE_BROKEN.some()
-            RoadMarkType.BROKEN_BROKEN -> MarkingClassCode.ROAD_MARKING_LANE.some()
+            RoadMarkType.BROKEN_BROKEN -> MarkingClassCode.ROAD_MARKING_LANE_BROKEN.some()
             RoadMarkType.BROKEN_SOLID -> MarkingClassCode.ROAD_MARKING_LANE.some()
             RoadMarkType.CURB -> None
             RoadMarkType.CUSTOM -> None
