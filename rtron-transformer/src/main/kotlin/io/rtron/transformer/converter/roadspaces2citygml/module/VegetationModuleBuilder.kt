@@ -128,6 +128,9 @@ class VegetationModuleBuilder(
         plantCoverFeature.spaceType = SpaceType.SEMI_OPEN
 
         val pointGeometryTransformer = GeometryTransformer.of(roadspaceObject.pointGeometry, parameters)
+        pointGeometryTransformer.getPoint().onSome {
+            plantCoverFeature.lod0Point = it
+        }
         plantCoverFeature.populateLod1ImplicitGeometry(pointGeometryTransformer)
         pointGeometryTransformer.rotation.onSome {
             attributesAdder.addRotationAttributes(it, plantCoverFeature)
