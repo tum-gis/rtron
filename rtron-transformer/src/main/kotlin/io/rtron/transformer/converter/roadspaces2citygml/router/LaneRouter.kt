@@ -36,7 +36,7 @@ object LaneRouter {
             LaneType.NONE -> CitygmlTargetFeatureType.TRANSPORTATION_AUXILIARYTRAFFICSPACE
             LaneType.DRIVING -> CitygmlTargetFeatureType.TRANSPORTATION_TRAFFICSPACE
             LaneType.STOP -> CitygmlTargetFeatureType.TRANSPORTATION_TRAFFICSPACE
-            LaneType.SHOULDER -> CitygmlTargetFeatureType.TRANSPORTATION_TRAFFICSPACE
+            LaneType.SHOULDER -> CitygmlTargetFeatureType.TRANSPORTATION_AUXILIARYTRAFFICSPACE
             LaneType.BIKING -> CitygmlTargetFeatureType.TRANSPORTATION_TRAFFICSPACE
             LaneType.SHARED -> CitygmlTargetFeatureType.TRANSPORTATION_TRAFFICSPACE
             LaneType.BORDER -> CitygmlTargetFeatureType.TRANSPORTATION_AUXILIARYTRAFFICSPACE

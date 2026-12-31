@@ -82,15 +82,15 @@ object CodeAdder {
         when (laneType) {
             LaneType.BIKING -> listOf(TrafficAreaFunctionCode.CYCLEPATH)
             LaneType.BORDER -> emptyList()
-            LaneType.CONNECTING_RAMP -> listOf(TrafficAreaFunctionCode.DRIVING_LANE)
+            LaneType.CONNECTING_RAMP -> listOf(TrafficAreaFunctionCode.DRIVING_LANE, TrafficAreaFunctionCode.MOTORWAY)
             LaneType.CURB -> emptyList()
             LaneType.DRIVING -> listOf(TrafficAreaFunctionCode.DRIVING_LANE)
             LaneType.ENTRY -> listOf(TrafficAreaFunctionCode.DRIVING_LANE)
             LaneType.EXIT -> listOf(TrafficAreaFunctionCode.DRIVING_LANE)
             LaneType.MEDIAN -> emptyList()
             LaneType.NONE -> emptyList()
-            LaneType.OFF_RAMP -> listOf(TrafficAreaFunctionCode.DRIVING_LANE)
-            LaneType.ON_RAMP -> listOf(TrafficAreaFunctionCode.DRIVING_LANE)
+            LaneType.OFF_RAMP -> listOf(TrafficAreaFunctionCode.DRIVING_LANE, TrafficAreaFunctionCode.MOTORWAY_EXIT)
+            LaneType.ON_RAMP -> listOf(TrafficAreaFunctionCode.DRIVING_LANE, TrafficAreaFunctionCode.MOTORWAY_ENTRY)
             LaneType.PARKING -> listOf(TrafficAreaFunctionCode.PARKING_LAY_BY)
             LaneType.RAIL -> listOf(TrafficAreaFunctionCode.RAIL)
             LaneType.RESTRICTED -> emptyList()
@@ -101,9 +101,9 @@ object CodeAdder {
                     TrafficAreaFunctionCode.CYCLEPATH,
                 )
             LaneType.SHOULDER -> emptyList()
-            LaneType.SLIP_LANE -> listOf(TrafficAreaFunctionCode.DRIVING_LANE)
-            LaneType.STOP -> emptyList()
-            LaneType.TRAM -> emptyList()
+            LaneType.SLIP_LANE -> listOf(TrafficAreaFunctionCode.DRIVING_LANE, TrafficAreaFunctionCode.FILTERING_LANE)
+            LaneType.STOP -> listOf(TrafficAreaFunctionCode.MOTORWAY_EMERGENCY_LANE)
+            LaneType.TRAM -> listOf(TrafficAreaFunctionCode.RAIL)
             LaneType.WALKING -> listOf(TrafficAreaFunctionCode.FOOTPATH)
         }
 
@@ -115,19 +115,19 @@ object CodeAdder {
             LaneType.BIKING -> emptyList()
             LaneType.BORDER -> emptyList()
             LaneType.CONNECTING_RAMP -> emptyList()
-            LaneType.CURB -> emptyList()
+            LaneType.CURB -> listOf(AuxiliaryTrafficAreaFunctionCode.KERBSTONE)
             LaneType.DRIVING -> emptyList()
             LaneType.ENTRY -> emptyList()
             LaneType.EXIT -> emptyList()
-            LaneType.MEDIAN -> emptyList()
+            LaneType.MEDIAN -> listOf(AuxiliaryTrafficAreaFunctionCode.MIDDLE_LANE)
             LaneType.NONE -> emptyList()
             LaneType.OFF_RAMP -> emptyList()
             LaneType.ON_RAMP -> emptyList()
             LaneType.PARKING -> listOf(AuxiliaryTrafficAreaFunctionCode.PARKING_BAY)
             LaneType.RAIL -> emptyList()
-            LaneType.RESTRICTED -> emptyList()
+            LaneType.RESTRICTED -> listOf(AuxiliaryTrafficAreaFunctionCode.OTHERS)
             LaneType.SHARED -> emptyList()
-            LaneType.SHOULDER -> emptyList()
+            LaneType.SHOULDER -> listOf(AuxiliaryTrafficAreaFunctionCode.SOFT_SHOULDER)
             LaneType.SLIP_LANE -> emptyList()
             LaneType.STOP -> emptyList()
             LaneType.TRAM -> emptyList()
@@ -141,23 +141,79 @@ object CodeAdder {
         when (laneType) {
             LaneType.BIKING -> listOf(TrafficAreaUsageCode.BICYCLE)
             LaneType.BORDER -> emptyList()
-            LaneType.CONNECTING_RAMP -> listOf(TrafficAreaUsageCode.CAR)
+            LaneType.CONNECTING_RAMP ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
             LaneType.CURB -> emptyList()
-            LaneType.DRIVING -> listOf(TrafficAreaUsageCode.CAR)
-            LaneType.ENTRY -> listOf(TrafficAreaUsageCode.CAR)
-            LaneType.EXIT -> listOf(TrafficAreaUsageCode.CAR)
+            LaneType.DRIVING ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
+            LaneType.ENTRY ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
+            LaneType.EXIT ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
             LaneType.MEDIAN -> emptyList()
             LaneType.NONE -> emptyList()
-            LaneType.OFF_RAMP -> listOf(TrafficAreaUsageCode.CAR)
-            LaneType.ON_RAMP -> listOf(TrafficAreaUsageCode.CAR)
+            LaneType.OFF_RAMP ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
+            LaneType.ON_RAMP ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
             LaneType.PARKING -> listOf(TrafficAreaUsageCode.CAR, TrafficAreaUsageCode.MOTORCYCLE)
-            LaneType.RAIL -> emptyList()
+            LaneType.RAIL -> listOf(TrafficAreaUsageCode.TRAIN)
             LaneType.RESTRICTED -> emptyList()
-            LaneType.SHARED -> listOf(TrafficAreaUsageCode.CAR, TrafficAreaUsageCode.BICYCLE, TrafficAreaUsageCode.PEDESTRIAN)
+            LaneType.SHARED ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                    TrafficAreaUsageCode.BICYCLE,
+                    TrafficAreaUsageCode.PEDESTRIAN,
+                )
             LaneType.SHOULDER -> emptyList()
-            LaneType.SLIP_LANE -> listOf(TrafficAreaUsageCode.CAR)
-            LaneType.STOP -> emptyList()
-            LaneType.TRAM -> emptyList()
+            LaneType.SLIP_LANE ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
+            LaneType.STOP ->
+                listOf(
+                    TrafficAreaUsageCode.CAR,
+                    TrafficAreaUsageCode.TRUCK,
+                    TrafficAreaUsageCode.BUS_TAXI,
+                    TrafficAreaUsageCode.MOTORCYCLE,
+                )
+            LaneType.TRAM -> listOf(TrafficAreaUsageCode.TRAM_STREETCAR)
             LaneType.WALKING -> listOf(TrafficAreaUsageCode.PEDESTRIAN)
         }
 
