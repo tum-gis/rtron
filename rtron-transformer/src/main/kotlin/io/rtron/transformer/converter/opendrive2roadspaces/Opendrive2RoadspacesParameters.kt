@@ -61,16 +61,16 @@ data class Opendrive2RoadspacesParameters(
         const val DEFAULT_GENERATE_ROAD_OBJECT_TOP_SURFACE_EXTRUSIONS_FOR_USAGE = true
         val DEFAULT_ROAD_OBJECT_TOP_SURFACE_EXTRUSION_HEIGHT_FOR_USAGE_PER_OBJECT_TYPE =
             mapOf(
-                RoadObjectType.PARKING_SPACE to 4.5,
-                RoadObjectType.TRAFFIC_ISLAND to 2.5,
-                RoadObjectType.CROSSWALK to 2.5,
+                RoadObjectType.PARKING_SPACE to 4.25,
+                RoadObjectType.TRAFFIC_ISLAND to 2.25,
+                RoadObjectType.CROSSWALK to 2.25,
             )
         const val DEFAULT_GENERATE_ROAD_OBJECT_TOP_SURFACE_EXTRUSIONS_FOR_CLEARANCE = true
         val DEFAULT_ROAD_OBJECT_TOP_SURFACE_EXTRUSION_HEIGHT_FOR_CLEARANCE_PER_OBJECT_TYPE =
             mapOf(
-                RoadObjectType.PARKING_SPACE to 5.0,
-                RoadObjectType.TRAFFIC_ISLAND to 3.0,
-                RoadObjectType.CROSSWALK to 3.0,
+                RoadObjectType.PARKING_SPACE to 4.5,
+                RoadObjectType.TRAFFIC_ISLAND to 2.5,
+                RoadObjectType.CROSSWALK to 2.5,
             )
     }
 }

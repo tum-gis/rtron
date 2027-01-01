@@ -84,20 +84,18 @@ data class Roadspaces2CitygmlParameters(
         const val DEFAULT_TRANSFORM_ADDITIONAL_ROAD_LINES = true
         const val DEFAULT_GENERATE_LONGITUDINAL_FILLER_SURFACES = true
         const val DEFAULT_GENERATE_LANE_SURFACE_EXTRUSIONS_FOR_USAGE = true
-        const val DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_USAGE = 4.5
+        const val DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_USAGE = 4.25
         val DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_USAGE_PER_LANE_TYPE: Map<LaneType, Double> =
             mapOf(
-                LaneType.BIKING to 2.5,
-                LaneType.BORDER to 2.5,
-                LaneType.WALKING to 2.5,
+                LaneType.BIKING to 2.25,
+                LaneType.WALKING to 2.25,
             )
         const val DEFAULT_GENERATE_LANE_SURFACE_EXTRUSIONS_FOR_CLEARANCE = true
-        const val DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_CLEARANCE = 5.0
+        const val DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_CLEARANCE = 4.5
         val DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_CLEARANCE_PER_LANE_TYPE: Map<LaneType, Double> =
             mapOf(
-                LaneType.BIKING to 3.0,
-                LaneType.BORDER to 3.0,
-                LaneType.WALKING to 3.0,
+                LaneType.BIKING to 2.5,
+                LaneType.WALKING to 2.5,
             )
         const val DEFAULT_COMPUTE_OBJECT_ENVELOPES = false
         const val DEFAULT_MAPPING_BACKWARDS_COMPATIBILITY = true

@@ -134,7 +134,7 @@ class SubcommandOpendriveToCitygml :
         help = "Skip extruding the top surfaces of road objects for traffic space solids",
     ).flag()
     private val roadObjectTopSurfaceExtrusionHeightForUsagePerObjectType: Map<RoadObjectType, Double> by option(
-        help = "Comma-separated list of enum=value pairs, e.g. PARKING_SPACE=4.5,CROSSWALK=2.5",
+        help = "Comma-separated list of enum=value pairs, e.g. PARKING_SPACE=4.25,CROSSWALK=2.25",
     ).convert { input ->
         val resultMap =
             Opendrive2RoadspacesParameters.DEFAULT_ROAD_OBJECT_TOP_SURFACE_EXTRUSION_HEIGHT_FOR_USAGE_PER_OBJECT_TYPE
@@ -211,7 +211,7 @@ class SubcommandOpendriveToCitygml :
         .default(Roadspaces2CitygmlParameters.DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_USAGE)
 
     private val laneSurfaceExtrusionHeightForUsagePerLaneType: Map<LaneType, Double> by option(
-        help = "Comma-separated list of enum=value pairs, e.g. DRIVING=4.5,SIDEWALK=2.5",
+        help = "Comma-separated list of enum=value pairs, e.g. DRIVING=4.25,WALKING=2.25",
     ).convert { input ->
         val resultMap = Roadspaces2CitygmlParameters.DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_USAGE_PER_LANE_TYPE.toMutableMap()
 
@@ -241,7 +241,7 @@ class SubcommandOpendriveToCitygml :
         .default(Roadspaces2CitygmlParameters.DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_CLEARANCE)
 
     private val laneSurfaceExtrusionHeightForClearancePerLaneType: Map<LaneType, Double> by option(
-        help = "Comma-separated list of enum=value pairs, e.g. DRIVING=4.5,SIDEWALK=2.5",
+        help = "Comma-separated list of enum=value pairs, e.g. DRIVING=4.5,WALKING=2.5",
     ).convert { input ->
         val resultMap = Roadspaces2CitygmlParameters.DEFAULT_LANE_SURFACE_EXTRUSION_HEIGHT_FOR_CLEARANCE_PER_LANE_TYPE.toMutableMap()
 
